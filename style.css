@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+main { max-width: 520px; margin: 40px auto; padding: 0 16px; }
+.add { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; padding: 10px; border: 0; border-radius: 6px; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #38bdf8; cursor: pointer; }
+.delete { background: #f87171; }
+ul { list-style: none; padding: 0; }
+li { display: flex; gap: 8px; align-items: center; background: #1e293b; padding: 10px; border-radius: 6px; margin-bottom: 8px; }
+li span { flex: 1; overflow-wrap: anywhere; }
+li.done span { text-decoration: line-through; opacity: .6; }
