@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Task Manager</h1>
+
+    <form class="add" action="{{ url_for('add') }}" method="post">
+      <input name="title" placeholder="New task..." maxlength="100" required>
+      <button>Add</button>
+    </form>
+
+    <ul>
+      {% for task in tasks %}
+      <li class="{{ 'done' if task.done }}">
+        <span>{{ task.title }}</span>
+        <form action="{{ url_for('toggle', task_id=task.id) }}" method="post">
+          <button>{{ 'Undo' if task.done else 'Done' }}</button>
+        </form>
+        <form action="{{ url_for('delete', task_id=task.id) }}" method="post">
+          <button class="delete">Delete</button>
+        </form>
+      </li>
+      {% else %}
+      <li>No tasks yet.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
